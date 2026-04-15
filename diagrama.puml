@@ -1,0 +1,83 @@
+@startuml
+
+package "Model" {
+    class Persona {
+        - nombre: String
+        - correo: String
+        + Persona(nombre, correo)
+        + getNombre(): String
+        + getCorreo(): String
+    }
+
+    class Administrativo extends Persona {
+        - area: String
+        + Administrativo(nombre, correo, area)
+        + getArea(): String
+    }
+
+    class Estudiante extends Persona {
+        - codigo: String
+        + Estudiante(nombre, correo, codigo)
+        + getCodigo(): String
+    }
+
+    class Profesor extends Persona {
+        - especialidad: String
+        + Profesor(nombre, correo, especialidad)
+        + getEspecialidad(): String
+    }
+}
+
+package "Interfaces" {
+    interface Aprobador {
+        + comprobarSolicitud(codigoSolicitud: String): void
+    }
+
+    interface Notificable {
+        + enviarNotificaciones(mensaje: String): void
+    }
+
+    interface Autenticable {
+        + login(usuario: String, password: String): boolean
+    }
+
+    interface Evaluable {
+        + evaluar(estudiante: Estudiante, nota: double): void
+    }
+}
+
+package "Service" {
+    class PersonaService {
+        + crearAdministrativo(): Administrativo
+        + crearEstudiante(): Estudiante
+        + crearProfesor(): Profesor
+        + login(): boolean
+        + enviarNotificacion(): void
+        + aprobarSolicitud(): void
+        + evaluarEstudiante(): void
+    }
+
+    class CorreoService {
+        + enviarCorreo(): void
+    }
+}
+
+package "Controller" {
+    class AdministrativoController
+    class EstudianteController
+    class ProfesorController
+}
+
+Administrativo ..|> Aprobador
+Administrativo ..|> Notificable
+Estudiante ..|> Notificable
+Estudiante ..|> Autenticable
+Profesor ..|> Autenticable
+Profesor ..|> Evaluable
+
+AdministrativoController --> PersonaService
+EstudianteController --> PersonaService
+ProfesorController --> PersonaService
+PersonaService --> CorreoService
+
+@enduml

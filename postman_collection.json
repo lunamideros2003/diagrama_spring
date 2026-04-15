@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Universidad API",
+    "description": "API para gestión de Universidad",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Administrativos",
+      "item": [
+        {
+          "name": "Crear Administrativo",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/administrativos?nombre=Juan&correo=juan@university.com&area=RecursosHumanos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "administrativos"],
+              "query": [
+                {"key": "nombre", "value": "Juan"},
+                {"key": "correo", "value": "juan@university.com"},
+                {"key": "area", "value": "RecursosHumanos"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Administrativos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/administrativos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "administrativos"]
+            }
+          }
+        },
+        {
+          "name": "Aprobar Solicitud",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/administrativos/aprobar?codigoSolicitud=SOL-001",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "administrativos", "aprobar"],
+              "query": [
+                {"key": "codigoSolicitud", "value": "SOL-001"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Enviar Notificación",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/administrativos/notificar?correo=estudiante@university.com&mensaje=Tu+solicitud+fue+aprobada",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "administrativos", "notificar"],
+              "query": [
+                {"key": "correo", "value": "estudiante@university.com"},
+                {"key": "mensaje", "value": "Tu solicitud fue aprobada"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estudiantes",
+      "item": [
+        {
+          "name": "Crear Estudiante",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes?nombre=Maria&correo=maria@university.com&codigo=EST001",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes"],
+              "query": [
+                {"key": "nombre", "value": "Maria"},
+                {"key": "correo", "value": "maria@university.com"},
+                {"key": "codigo", "value": "EST001"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Estudiantes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes"]
+            }
+          }
+        },
+        {
+          "name": "Login Estudiante",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes/login?usuario=maria@university.com&password=EST001",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes", "login"],
+              "query": [
+                {"key": "usuario", "value": "maria@university.com"},
+                {"key": "password", "value": "EST001"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recibir Notificación",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/estudiantes/notificar?correo=maria@university.com&mensaje=Inscripciones+abiertas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estudiantes", "notificar"],
+              "query": [
+                {"key": "correo", "value": "maria@university.com"},
+                {"key": "mensaje", "value": "Inscripciones abiertas"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profesores",
+      "item": [
+        {
+          "name": "Crear Profesor",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores?nombre=Pedro&correo=pedro@university.com&especialidad=Matematicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores"],
+              "query": [
+                {"key": "nombre", "value": "Pedro"},
+                {"key": "correo", "value": "pedro@university.com"},
+                {"key": "especialidad", "value": "Matematicas"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Profesores",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores"]
+            }
+          }
+        },
+        {
+          "name": "Login Profesor",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores/login?usuario=pedro@university.com&password=Matematicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores", "login"],
+              "query": [
+                {"key": "usuario", "value": "pedro@university.com"},
+                {"key": "password", "value": "Matematicas"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Evaluar Estudiante",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/profesores/evaluar?codigoEstudiante=EST001&nota=4.5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profesores", "evaluar"],
+              "query": [
+                {"key": "codigoEstudiante", "value": "EST001"},
+                {"key": "nota", "value": "4.5"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
